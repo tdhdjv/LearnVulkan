@@ -1,0 +1,4 @@
+- [x] create a window
+- [ ] create a window decorator
+- [ ] create a triangle in vulkan
+- [ ] input and shit
