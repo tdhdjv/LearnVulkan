@@ -1,7 +1,7 @@
 #ifndef ARENA_HEADER
 #define ARENA_HEADER
 
-#include "define.c"
+#include "../define.c"
 
 #ifndef DEFAULT_ALIGNMENT
 #define DEFAULT_ALIGNMENT (2 * sizeof(void*))

@@ -1,7 +1,7 @@
 #ifndef QUEUE_IMPL
 #define QUEUE_IMPL
 
-#include "define.c"
+#include "../define.c"
 #include <string.h>
 typedef struct {
   u32 stride;

@@ -1,7 +1,7 @@
 #ifndef DYNAMIC_ARRAY_IMPL
 #define DYNAMIC_ARRAY_IMPL
 
-#include "define.c"
+#include "../define.c"
 #include <memory.h>
 
 typedef struct {

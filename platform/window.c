@@ -1,23 +1,20 @@
 #ifndef WINDOW_IMPL
 #define WINDOW_IMPL
-#include <stdint.h>
+
+#include <string.h>
+
 #include <wayland-client-core.h>
 #include <wayland-client-protocol.h>
 #include <wayland-client.h>
-#include "xdg-shell-protocol.h"
-#include "xdg-decoration.h"
-#include "xdg-relative-pointer.h"
-#include "pointer-constraints.h"
-#include "fractional-scale.h"
+#include "protocol/xdg-shell-protocol.h"
+#include "protocol/xdg-decoration.h"
+#include "protocol/xdg-relative-pointer.h"
+#include "protocol/pointer-constraints.h"
+#include "protocol/fractional-scale.h"
 
-#include <unistd.h>
-#include <fcntl.h>
-#include <sys/mman.h>
-#include <sys/stat.h>
-#include <string.h>
 #include <wayland-util.h>
 
-#include "../data-types/define.c"
+#include "../define.c"
 
 #define WINDOW_CHECK(expr) ASSERT((expr) != -1, __FILE__, __LINE__, "Failed in Wayland\n")
 #define WINDOW_ASSERT(expr) ASSERT((expr), __FILE__, __LINE__, "Failed in Wayland\n")
@@ -52,52 +49,6 @@ typedef struct {
   u16 height;
 } WindowState;
 
-i32 shm_alloc(u64 size) {
-	char name[8];
-	name[0] = '/';
-	name[7] = 0;
-	for (uint8_t i = 1; i < 6; i++) {
-		name[i] = (rand() & 23) + 97;
-	}
-
-	i32 fd = shm_open(name, O_RDWR | O_CREAT | O_EXCL, S_IWUSR | S_IRUSR | S_IWOTH | S_IROTH);
-	shm_unlink(name);
-	ftruncate(fd, size);
-
-	return fd;
-}
-
-//temporary
-struct wl_shm *shm;
-struct wl_buffer* buffer;
-u8 *pixels;
-
-void resize(u16 width, u16 height) {
-  i32 fd = shm_alloc(width * height * 4);
-  pixels = mmap(0, width * height * 4, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
-
-  struct wl_shm_pool* pool = wl_shm_create_pool(shm, fd, width * height * 4);
-  buffer = wl_shm_pool_create_buffer(pool, 0, width, height, width * 4, WL_SHM_FORMAT_ARGB8888);
-  wl_shm_pool_destroy(pool);
-  close(fd);
-}
-
-void draw(struct wl_surface* surface, u16 width, u16 height) {
-  memset(pixels, 0xFFFFFFFF, width * height * 4);
-
-  wl_surface_attach(surface, buffer, 0, 0);
-  wl_surface_damage_buffer(surface, 0, 0, width, height);
-  wl_surface_commit(surface);
-}
-
-void format(void* data, struct wl_shm *shmLocal, u32 name) {
-  WindowState *windowState = data;
-}
-
-struct wl_shm_listener shmListener = {
-  .format=format
-};
-
 void registry_global(void *data, struct wl_registry *registry, u32 name, const char* interface, u32 version) {
   WindowState *windowState = data;
   if(strcmp(interface, wl_compositor_interface.name) == 0) {
@@ -120,10 +71,6 @@ void registry_global(void *data, struct wl_registry *registry, u32 name, const c
   }
   else if(strcmp(interface, zxdg_decoration_manager_v1_interface.name) == 0) {
     WINDOW_ASSERT(windowState->xdg.decorationManager = wl_registry_bind(windowState->wayland.registry, name, &zxdg_decoration_manager_v1_interface, version));
-  }
-  //temporary
-  else if(strcmp(interface, wl_shm_interface.name) == 0) {
-    WINDOW_ASSERT(shm = wl_registry_bind(windowState->wayland.registry, name, &wl_shm_interface, version));
   }
 }
 

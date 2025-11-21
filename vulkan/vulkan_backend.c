@@ -1,17 +1,15 @@
 #ifndef VULKAN_BACK_END
 #define VULKAN_BACK_END
 
-#include "vertex.c"
+#include "../vertex.c"
 #include <bits/types/struct_timeval.h>
-#include <fcntl.h>
-#include <stdint.h>
 #include <vulkan/vulkan_core.h>
 #include <vulkan/vulkan_wayland.h>
 
-#include "data-types/define.c"
-#include "data-types/scratch.c"
-#include "data-types/array.c"
-#include "data-types/string.c"
+#include "../define.c"
+#include "../data_types/scratch.c"
+#include "../data_types/array.c"
+#include "../data_types/string.c"
 
 #define VK_CHECK(expression) ASSERT((expression) == VK_SUCCESS, __FILE__, __LINE__, "Failed\n")
 
@@ -176,7 +174,7 @@ b8 instance_init(const char *applicationName) {
   return true;
 }
 
-#include "platform/window.c"
+#include "../platform/window.c"
 
 b8 surface_create(const WindowState *windowState) {
   VkWaylandSurfaceCreateInfoKHR surfaceCreateInfo = {VK_STRUCTURE_TYPE_WAYLAND_SURFACE_CREATE_INFO_KHR};
@@ -288,7 +286,6 @@ b8 device_create() {
     array_index(VkDeviceQueueCreateInfo, queueCreateInfoList, i)->queueCount = 1;
     array_index(VkDeviceQueueCreateInfo, queueCreateInfoList, i)->flags = 0;
     array_index(VkDeviceQueueCreateInfo, queueCreateInfoList, i)->pNext = NULL;
-    array_index(VkDeviceQueueCreateInfo, queueCreateInfoList, i)->queueCount = 1;
     f32 queuePriority = 1.0f;
     array_index(VkDeviceQueueCreateInfo, queueCreateInfoList, i)->pQueuePriorities = &queuePriority;
   }

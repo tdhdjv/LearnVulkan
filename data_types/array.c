@@ -1,7 +1,7 @@
 #ifndef ARRAY_IMPL
 #define ARRAY_IMPL
 
-#include "define.c"
+#include "../define.c"
 
 typedef struct {
   u32 stride;

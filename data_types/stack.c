@@ -1,7 +1,7 @@
 #ifndef STACK_IMPL
 #define STACK_IMPL
 
-#include "define.c"
+#include "../define.c"
 #include <memory.h>
 
 typedef struct {

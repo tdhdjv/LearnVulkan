@@ -1,8 +1,8 @@
 #define _POSIX_C_SOURCE 200112L
-#include "data-types/arena.c"
+#include "define.c"
+#include "data_types/arena.c"
 #include "platform/window.c"
-#include "data-types/define.c"
-#include "renderer.c"
+#include "vulkan/vulkan_backend.c"
 
 i32 main() {
   Arena arena = arena_create(1<<28);

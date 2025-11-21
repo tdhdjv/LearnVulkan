@@ -1,7 +1,7 @@
 #ifndef STRING_IMPL
 #define STRING_IMPL
 
-#include "define.c"
+#include "../define.c"
 #include "arena.c"
 #include <string.h>
 

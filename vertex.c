@@ -2,8 +2,8 @@
 #define VERTEX_IMPL
 
 #include "math.c"
-#include "data-types/arena.c"
-#include "data-types/array.c"
+#include "data_types/arena.c"
+#include "data_types/array.c"
 #include <vulkan/vulkan_core.h>
 
 typedef struct {
